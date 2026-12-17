@@ -19,9 +19,9 @@ export const debut = new Date('2026-11-10T00:00:00Z');
 export const fin = new Date('2026-11-11T00:00:00Z');
 
 export async function connecter() {
-  const dbName = process.env.GEOASSIST_ATELIER_DB ?? 'geoassist_s4_pl01';
-  if (!/^geoassist_s4_[a-z0-9_]+$/.test(dbName) || dbName.length > 63) {
-    throw new Error('Choisissez une base d’atelier nommée geoassist_s4_…');
+  const dbName = process.env.GEOASSIST_ATELIER_DB ?? 'geoassist_atelier_pl01';
+  if (!/^geoassist_atelier_[a-z0-9_]+$/.test(dbName) || dbName.length > 63) {
+    throw new Error('Choisissez une base d’atelier nommée geoassist_atelier_…');
   }
   await mongoose.connect(
     process.env.GEOASSIST_ATELIER_URI ?? 'mongodb://127.0.0.1:27017',
@@ -103,7 +103,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
   try {
     await connecter();
     await preparer();
-    console.log(`GeoAssist S4 · base ${mongoose.connection.name} · 10 interventions`);
+    console.log(`GeoAssist · base ${mongoose.connection.name} · 10 interventions`);
   } finally {
     await mongoose.disconnect();
   }

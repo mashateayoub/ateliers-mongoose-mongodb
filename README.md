@@ -1,4 +1,4 @@
-# Ateliers S4 · Mongoose et MongoDB
+# Ateliers GeoAssist · Mongoose et MongoDB
 
 Sept ateliers GeoAssist adaptés du BRSC1. Le dépôt fournit les modèles Mongoose, le jeu de données et un point de départ pour écrire et vérifier les requêtes dans Node.js.
 
@@ -7,10 +7,10 @@ Sept ateliers GeoAssist adaptés du BRSC1. Le dépôt fournit les modèles Mongo
 1. Installez Node.js 22 ou plus récent et démarrez MongoDB 8.
 2. Depuis la racine du dépôt, exécutez `npm ci`.
 3. Copiez `.env.example` vers `.env`. Adaptez l’adresse MongoDB si le serveur utilise un autre port.
-4. Indiquez le nom de la base de l’atelier dans `.env`, par exemple `geoassist_s4_pl01` pour l’atelier 1.
+4. Indiquez le nom de la base de l’atelier dans `.env`, par exemple `geoassist_atelier_pl01` pour l’atelier 1.
 5. Lancez `npm run seed`, puis `npm run essai`. La requête témoin doit afficher les codes `elec` et `froid`.
 
-Le script d’initialisation crée **6 comptes de test, 3 secteurs, 6 sites et 10 interventions**. Il refuse une base déjà peuplée. Pour refaire un essai depuis l’état initial, choisissez un autre nom qui commence par `geoassist_s4_`. Utilisez une base neuve pour les agrégations des ateliers 5 à 7.
+Le script d’initialisation crée **6 comptes de test, 3 secteurs, 6 sites et 10 interventions**. Il refuse une base déjà peuplée. Pour refaire un essai depuis l’état initial, choisissez un autre nom qui commence par `geoassist_atelier_`. Utilisez une base neuve pour les agrégations des ateliers 5 à 7.
 
 ## Fichiers fournis
 
