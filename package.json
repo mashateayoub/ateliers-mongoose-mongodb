@@ -1,0 +1,16 @@
+{
+  "name": "geoassist-s4-ateliers",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "seed": "node --env-file=.env src/fixtures.mjs",
+    "essai": "node --env-file=.env src/essai.mjs"
+  },
+  "dependencies": {
+    "mongoose": "8.24.12"
+  }
+}
