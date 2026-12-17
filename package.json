@@ -1,5 +1,5 @@
 {
-  "name": "geoassist-ateliers",
+  "name": "ateliers-mongoose-mongodb",
   "version": "1.0.0",
   "private": true,
   "type": "module",

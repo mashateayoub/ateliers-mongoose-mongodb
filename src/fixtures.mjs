@@ -19,12 +19,12 @@ export const debut = new Date('2026-11-10T00:00:00Z');
 export const fin = new Date('2026-11-11T00:00:00Z');
 
 export async function connecter() {
-  const dbName = process.env.GEOASSIST_ATELIER_DB ?? 'geoassist_atelier_pl01';
-  if (!/^geoassist_atelier_[a-z0-9_]+$/.test(dbName) || dbName.length > 63) {
-    throw new Error('Choisissez une base d’atelier nommée geoassist_atelier_…');
+  const dbName = process.env.ATELIER_MONGODB_DB ?? 'atelier_mongoose_pl01';
+  if (!/^atelier_mongoose_[a-z0-9_]+$/.test(dbName) || dbName.length > 63) {
+    throw new Error('Choisissez une base d’atelier nommée atelier_mongoose_…');
   }
   await mongoose.connect(
-    process.env.GEOASSIST_ATELIER_URI ?? 'mongodb://127.0.0.1:27017',
+    process.env.ATELIER_MONGODB_URI ?? 'mongodb://127.0.0.1:27017',
     { dbName, serverSelectionTimeoutMS: 5000 },
   );
 }
@@ -42,7 +42,7 @@ export async function preparer() {
     ['C1', 'client'], ['C2', 'client'], ['T1', 'technicien'],
     ['T2', 'technicien'], ['T3', 'technicien'], ['T4', 'technicien'],
   ].map(([nom, role]) => ({
-    _id: ids[nom], nom, role, email: `${nom.toLowerCase()}@geoassist.test`,
+    _id: ids[nom], nom, role, email: `${nom.toLowerCase()}@atelier.test`,
     motDePasseHash: 'valeur-d-atelier-hors-authentification',
     disponible: ['T1', 'T2', 'T3'].includes(nom),
   })));
@@ -103,7 +103,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
   try {
     await connecter();
     await preparer();
-    console.log(`GeoAssist · base ${mongoose.connection.name} · 10 interventions`);
+    console.log(`Base d’atelier ${mongoose.connection.name} · 10 interventions`);
   } finally {
     await mongoose.disconnect();
   }
